@@ -1,42 +1,50 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 
-const skillGroups = [
-  {
-    title: "Immersive",
-    skills: ["Unity", "AR", "VR", "XR", "WebXR", "OpenCV", "Projection Mapping"],
-  },
-  {
-    title: "Creative Tools",
-    skills: ["Figma", "Blender", "C#", "Textures"],
-  },
-  {
-    title: "Workflow",
-    skills: ["Prompt Engineering", "Power Apps", "Leadership"],
-  },
+const fullSkills = [
+  "Unity",
+  "AR",
+  "VR",
+  "XR",
+  "WebXR",
+  "OpenCV",
+  "Projection Mapping",
+  "Figma",
+  "Blender",
+  "C#",
+  "Textures",
+  "Prompt Engineering",
+  "Power Apps",
+  "Leadership",
 ];
+
+const focusSkills = ["AR UX", "Spatial UI", "Hand tracking", "Real-time visuals"];
 
 export function PhilosophySection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="skills" ref={ref} className="bg-black py-28 md:py-40 px-6 overflow-hidden">
+    <section
+      id="skills"
+      ref={ref}
+      className="bg-black py-24 md:py-36 px-6 overflow-hidden bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.03)_0%,_transparent_70%)]"
+    >
       <div className="max-w-6xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-5xl md:text-7xl lg:text-8xl text-white tracking-tight mb-16 md:mb-24 font-serif"
+          className="text-4xl md:text-6xl lg:text-7xl text-white tracking-tight mb-10 md:mb-14 font-serif"
         >
           Skills <em className="italic text-white/40">/</em> Reality
         </motion.h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-8 md:gap-12 items-start">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="rounded-3xl overflow-hidden aspect-[4/3]"
+            className="rounded-3xl overflow-hidden aspect-[4/3] border border-white/10 bg-white/5 shadow-2xl"
           >
             <video
               className="w-full h-full object-cover"
@@ -52,38 +60,44 @@ export function PhilosophySection() {
             initial={{ opacity: 0, x: 40 }}
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex flex-col gap-8"
+            className="rounded-[2rem] border border-white/10 bg-white/[0.03] p-6 md:p-8 flex flex-col gap-8"
           >
             <div>
-              <p className="text-white/40 text-xs tracking-widest uppercase mb-4">
-                What drives me
-              </p>
-              <p className="text-white/70 text-base md:text-lg leading-relaxed">
-                I'm fascinated by how software can escape the flat rectangle. AR and VR
-                are the first mediums where interfaces have depth, weight, and presence —
-                and I want to be one of the people designing what that feels like.
-              </p>
+              <div className="flex items-center justify-between gap-4 mb-5">
+                <p className="text-white/40 text-xs tracking-[0.3em] uppercase">Skills</p>
+                <p className="text-white/40 text-xs tracking-[0.3em] uppercase">Full list</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {fullSkills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-white/10 bg-black/25 px-4 py-2 text-xs text-white/85 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.02)]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-            <div className="w-full h-px bg-white/10" />
-            <div>
-              <p className="text-white/40 text-xs tracking-widest uppercase mb-4">
-                What I use
-              </p>
-              <div className="flex flex-col gap-5">
-                {skillGroups.map((group) => (
-                  <div key={group.title}>
-                    <p className="text-white text-sm tracking-widest uppercase mb-3">{group.title}</p>
-                    <div className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-4 items-center">
+              <div>
+                <p className="text-white/40 text-xs tracking-[0.3em] uppercase mb-3">
+                  Current focus
+                </p>
+                <p className="text-white/75 text-base md:text-lg leading-relaxed max-w-2xl">
+                  Building sharper AR/VR interfaces, experimenting with hand-tracking, and turning
+                  visual ideas into working demos faster.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2 justify-start lg:justify-end">
+                {focusSkills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full border border-white/10 bg-black/25 px-3 py-1.5 text-xs text-white/80"
+                  >
+                    {skill}
+                  </span>
                 ))}
               </div>
             </div>

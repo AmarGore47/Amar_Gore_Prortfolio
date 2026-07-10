@@ -1,6 +1,6 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowUpRight, ExternalLink, Cpu } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 
 const projectCards = [
   {
@@ -43,23 +43,6 @@ const projectCards = [
   },
 ];
 
-const skills = [
-  "Figma",
-  "C#",
-  "Blender",
-  "Unity",
-  "AR",
-  "VR",
-  "XR",
-  "WebXR",
-  "OpenCV",
-  "Projection Mapping",
-  "Prompt Engineering",
-  "Power Apps",
-  "Leadership",
-  "Textures",
-];
-
 export function ProjectsSection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
@@ -100,7 +83,8 @@ export function ProjectsSection() {
               href={project.href}
               target="_blank"
               rel="noreferrer"
-              className={`liquid-glass rounded-3xl overflow-hidden group relative min-h-[320px] ${
+              aria-label={`Open live demo for ${project.title}`}
+              className={`liquid-glass rounded-3xl overflow-hidden group relative min-h-[320px] cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 ${
                 index === 0 ? "md:col-span-4 md:row-span-2" : "md:col-span-2 md:row-span-2"
               }`}
             >
@@ -117,8 +101,13 @@ export function ProjectsSection() {
               <div className="relative h-full flex flex-col justify-end p-6 md:p-8">
                 <div className="flex items-center justify-between mb-3">
                   <p className="text-white/60 text-xs tracking-widest uppercase">{project.category}</p>
-                  <div className="liquid-glass rounded-full p-2">
-                    <ExternalLink className="text-white" size={16} />
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] tracking-[0.25em] uppercase text-white">
+                      Live demo
+                    </span>
+                    <div className="liquid-glass rounded-full p-2 transition-transform duration-300 group-hover:scale-110">
+                      <ExternalLink className="text-white" size={16} />
+                    </div>
                   </div>
                 </div>
                 <h3 className="text-white text-2xl md:text-4xl tracking-tight font-serif mb-2">
@@ -127,52 +116,24 @@ export function ProjectsSection() {
                 <p className="text-white/70 text-sm md:text-base leading-relaxed max-w-lg">
                   {project.description}
                 </p>
+                <p className="mt-5 text-white/50 text-xs tracking-[0.25em] uppercase">
+                  Click to open demo
+                </p>
               </div>
             </motion.a>
           ))}
 
-          <motion.div
-            {...anim(2)}
-            className="liquid-glass rounded-3xl p-6 md:p-7 md:col-span-2 flex flex-col justify-between min-h-[180px]"
-          >
-            <Cpu className="text-white" size={22} />
-            <div>
-              <p className="text-white/40 text-xs tracking-widest uppercase mb-2">Stack</p>
-              <p className="text-white text-lg md:text-xl font-serif leading-tight">
-                Unity · Unreal · WebXR · Three.js · C# · TypeScript
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            {...anim(3)}
-            className="liquid-glass rounded-3xl p-6 md:p-7 md:col-span-2 flex flex-col justify-between min-h-[180px]"
-          >
-            <ArrowUpRight className="text-white" size={22} />
-            <div>
-              <p className="text-white/40 text-xs tracking-widest uppercase mb-2">Skills</p>
-              <p className="text-white text-lg md:text-xl font-serif leading-tight mb-4">
-                Tools and abilities I use across immersive, creative and interactive work.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {skills.slice(0, 8).map((skill) => (
-                  <span key={skill} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
           {supportingProjects.map((project, index) => (
             <motion.div
               key={project.title}
-              {...anim(index + 4)}
+              {...anim(index + 2)}
               className="liquid-glass rounded-3xl p-6 md:p-7 md:col-span-2 flex flex-col justify-between min-h-[180px]"
             >
               <div className="flex items-center justify-between gap-4 mb-6">
                 <p className="text-white/40 text-xs tracking-widest uppercase">{project.category}</p>
-                <ArrowUpRight className="text-white/60" size={18} />
+                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] tracking-[0.25em] uppercase text-white/60">
+                  Info card
+                </span>
               </div>
               <div>
                 <h3 className="text-white text-lg md:text-xl font-serif leading-tight mb-2">
@@ -182,39 +143,6 @@ export function ProjectsSection() {
               </div>
             </motion.div>
           ))}
-
-          <motion.div
-            {...anim(8)}
-            className="liquid-glass rounded-3xl p-6 md:p-7 md:col-span-6"
-          >
-            <div className="flex items-center justify-between gap-4 mb-5">
-              <p className="text-white/40 text-xs tracking-widest uppercase">Skills</p>
-              <p className="text-white/40 text-xs tracking-widest uppercase">Full list</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {skills.map((skill) => (
-                <span key={skill} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/85">
-                  {skill}
-                </span>
-              ))}
-            </div>
-            <div className="mt-6 grid grid-cols-1 md:grid-cols-[1.3fr_0.7fr] gap-4 items-start">
-              <div>
-                <p className="text-white/40 text-xs tracking-widest uppercase mb-2">Current focus</p>
-                <p className="text-white/70 text-sm md:text-base leading-relaxed max-w-2xl">
-                  Building sharper AR/VR interfaces, experimenting with hand-tracking, and
-                  turning visual ideas into working demos faster.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-2 justify-start md:justify-end">
-                {['AR UX', 'Spatial UI', 'Hand tracking', 'Real-time visuals'].map((item) => (
-                  <span key={item} className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/80">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
 
         </div>
       </div>

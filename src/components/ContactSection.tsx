@@ -5,6 +5,8 @@ import { ArrowUpRight, Github, Linkedin, Mail, MapPin, Phone } from "lucide-reac
 export function ContactSection() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const gmailComposeUrl =
+    "https://mail.google.com/mail/?view=cm&fs=1&to=goreamar5077@gmail.com&su=Portfolio%20inquiry%20from%20your%20website";
 
   return (
     <section id="contact" ref={ref} className="bg-black py-28 md:py-40 px-6 overflow-hidden">
@@ -44,7 +46,9 @@ export function ContactSection() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3">
             <a
-              href="mailto:goreamar5077@gmail.com"
+              href={gmailComposeUrl}
+              target="_blank"
+              rel="noreferrer"
               className="rounded-full border border-white/10 bg-white/5 px-4 py-3 text-white/85 hover:text-white hover:bg-white/10 transition-colors flex items-center gap-2 text-sm"
             >
               <Mail size={16} />
