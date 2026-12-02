@@ -41,6 +41,12 @@ const projectCards = [
     category: "Game Dev",
     description: "A polished game prototype to sharpen mechanics, timing and feedback.",
   },
+  {
+    title: "Labvarse",
+    category: "WebXR · Virtual Lab",
+    description: "An interactive virtual lab experience built for WebXR.",
+    href: "https://webxr-labverse.vercel.app/",
+  },
 ];
 
 export function ProjectsSection() {
@@ -100,7 +106,9 @@ export function ProjectsSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="relative h-full flex flex-col justify-end p-6 md:p-8">
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-white/60 text-xs tracking-widest uppercase">{project.category}</p>
+                  <p className="text-white/60 text-xs tracking-widest uppercase">
+                    {project.category}
+                  </p>
                   <div className="flex items-center gap-2">
                     <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[10px] tracking-[0.25em] uppercase text-white">
                       Live demo
@@ -130,10 +138,24 @@ export function ProjectsSection() {
               className="liquid-glass rounded-3xl p-6 md:p-7 md:col-span-2 flex flex-col justify-between min-h-[180px]"
             >
               <div className="flex items-center justify-between gap-4 mb-6">
-                <p className="text-white/40 text-xs tracking-widest uppercase">{project.category}</p>
-                <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] tracking-[0.25em] uppercase text-white/60">
-                  Info card
-                </span>
+                <p className="text-white/40 text-xs tracking-widest uppercase">
+                  {project.category}
+                </p>
+                {project.href ? (
+                  <a
+                    href={project.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open live project for ${project.title}`}
+                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] tracking-[0.25em] uppercase text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                  >
+                    Live project <ArrowUpRight className="ml-1 inline" size={12} />
+                  </a>
+                ) : (
+                  <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] tracking-[0.25em] uppercase text-white/60">
+                    Info card
+                  </span>
+                )}
               </div>
               <div>
                 <h3 className="text-white text-lg md:text-xl font-serif leading-tight mb-2">
@@ -143,7 +165,6 @@ export function ProjectsSection() {
               </div>
             </motion.div>
           ))}
-
         </div>
       </div>
     </section>
